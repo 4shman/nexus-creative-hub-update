@@ -1,146 +1,45 @@
 <!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nexus Creative Hub | Asset Management</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="hub-layout">
-      <aside class="sidebar">
-        <div class="brand">
-          <i class="fa-solid fa-shapes logo-icon"></i>
-          <span>Nexus<strong>Hub</strong></span>
-        </div>
-
-        <div class="nav-section">
-          <p class="nav-label">Main Menu</p>
-          <nav>
-            <a href="#" class="nav-item active" id="nav-discover"
-              ><i class="fa-solid fa-compass"></i> Discover</a
-            >
-            <a href="#" class="nav-item" id="nav-myassets"
-              ><i class="fa-solid fa-folder-open"></i> My Assets</a
-            >
-            <a href="#" class="nav-item" id="nav-favorites"
-              ><i class="fa-solid fa-heart"></i> Favorites</a
-            >
-          </nav>
-        </div>
-
-        <div class="nav-section">
-          <p class="nav-label">Workspaces</p>
-          <nav>
-            <a href="#" class="nav-item" data-workspace="ecommerce"
-              ><span class="dot dot-blue"></span> E-Commerce Project</a
-            >
-            <a href="#" class="nav-item" data-workspace="horror"
-              ><span class="dot dot-green"></span> Horror Game Assets</a
-            >
-            <a href="#" class="nav-item" data-workspace="corporate"
-              ><span class="dot dot-red"></span> Corporate Branding</a
-            >
-          </nav>
-        </div>
-
-        <div class="sidebar-bottom">
-          <div class="storage-info">
-            <p>Cloud Storage</p>
-            <div class="progress-bar">
-              <div class="progress-fill" style="width: 75%"></div>
-            </div>
-            <span>15 GB / 20 GB Used</span>
-          </div>
-          <div class="user-profile">
-            <img
-              src="https://images.unsplash.com/photo-1607799279861-4dd421887fb3?w=100&auto=format&fit=crop&q=80"
-              alt="User"
-            />
-            <div class="user-details">
-              <h4>Ashman Dev</h4>
-              <p>Pro Plan</p>
-            </div>
-          </div>
-        </div>
-      </aside>
-
-      <main class="main-canvas">
-        <header class="topbar">
-          <div class="search-container">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input
-              type="text"
-              id="search-input"
-              placeholder="Search for UI kits, 3D models, textures..."
-            />
-          </div>
-          <div class="header-actions">
-            <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
-            <button class="btn-primary">
-              <i class="fa-solid fa-cloud-arrow-up"></i> Upload Asset
-            </button>
-          </div>
-        </header>
-
-        <div class="filter-section">
-          <h2 id="page-title">Asset Library</h2>
-          <div class="filter-pills" id="filter-container">
-            <button class="pill active" data-filter="all">All Assets</button>
-            <button class="pill" data-filter="ui">UI/UX Kits</button>
-            <button class="pill" data-filter="3d">3D Renders</button>
-            <button class="pill" data-filter="vector">Vectors & Art</button>
-          </div>
-        </div>
-
-        <div class="masonry-grid" id="gallery-grid"></div>
-      </main>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <a class="back" href="https://4shman.github.io/New-Portofilio-/" data-i18n="back"></a>
+    <b class="display brand">Atelier</b>
+    <nav id="nav"></nav>
+  </aside>
+  <main>
+    <header class="bar">
+      <input id="q" type="search" data-i18n-ph="search" autocomplete="off">
+      <div class="lang"><button data-l="en">EN</button><button data-l="id">ID</button></div>
+    </header>
+    <h1 id="ttl"></h1>
+    <div class="pills" id="pills"></div>
+    <div class="masonry" id="grid"></div>
+    <p id="none" class="muted" hidden data-i18n="none"></p>
+  </main>
+</div>
+<dialog id="dlg">
+  <div class="dl">
+    <div id="dart"></div>
+    <div class="info">
+      <h2 id="dt"></h2><p class="muted" id="dc"></p>
+      <dl><div><dt data-i18n="res"></dt><dd id="dr"></dd></div><div><dt data-i18n="size"></dt><dd id="dz"></dd></div><div><dt data-i18n="fmt"></dt><dd>SVG</dd></div></dl>
+      <button class="btn" id="get" data-i18n="get"></button>
+      <button class="btn ghost" id="fav"></button>
+      <button class="btn ghost" id="x" data-i18n="close"></button>
     </div>
-
-    <div class="lightbox-overlay" id="lightbox">
-      <button class="close-lightbox" id="close-btn">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <div class="lightbox-content">
-        <div class="lightbox-image-container">
-          <img src="" alt="Preview" id="lightbox-img" />
-        </div>
-        <div class="lightbox-sidebar">
-          <h2 id="lb-title">Asset Title</h2>
-          <span class="lb-category" id="lb-cat">Category</span>
-
-          <div class="lb-details">
-            <div class="detail-row">
-              <span>Resolution</span><strong id="lb-res">3840 x 2160</strong>
-            </div>
-            <div class="detail-row">
-              <span>File Size</span><strong id="lb-size">24.5 MB</strong>
-            </div>
-            <div class="detail-row">
-              <span>Format</span><strong id="lb-format">.JPG</strong>
-            </div>
-          </div>
-
-          <div class="lb-actions">
-            <button class="btn-primary full-width" id="download-btn">
-              <i class="fa-solid fa-download"></i> Download Asset
-            </button>
-            <button class="btn-outline full-width" id="lb-fav-btn">
-              <i class="fa-regular fa-heart"></i> Add to Favorites
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <script src="script.js"></script>
-  </body>
-</html>
+  </div>
+</dialog>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body></html>
